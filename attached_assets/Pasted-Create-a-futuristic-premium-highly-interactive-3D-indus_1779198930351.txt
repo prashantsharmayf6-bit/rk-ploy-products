@@ -1,0 +1,117 @@
+Create a futuristic, premium, highly interactive 3D industrial manufacturing website for RK Poly Products.
+The website should represent a world-class precision injection moulding company with cinematic visuals, dynamic motion, immersive 3D experiences, and engineering-focused storytelling.
+OBJECTIVE:
+Transform the current traditional corporate website into a modern digital manufacturing experience platform that feels technologically advanced, globally trusted, and visually premium.
+STYLE:
+Futuristic industrial design
+Dark premium UI
+Metallic textures
+Electric blue glow accents
+Glassmorphism cards
+Cinematic motion
+Precision engineering aesthetic
+High-end manufacturing branding
+TECH STACK:
+Next.js
+React
+TypeScript
+Tailwind CSS
+Three.js
+React Three Fiber
+Drei
+GSAP
+Framer Motion
+Lenis smooth scrolling
+CORE EXPERIENCE:
+The website should feel smooth, immersive, dynamic, responsive, and premium.
+HOME PAGE:
+Create a fullscreen immersive 3D hero section featuring:
+Rotating injection moulding machine
+Floating industrial components
+Dynamic lighting
+Particle effects
+Scroll-triggered camera movement
+Animated industrial environment
+Add smooth cinematic transitions between sections.
+SECTIONS TO BUILD:
+HERO
+3D industrial scene
+Strong engineering headline
+Animated CTA
+Scroll indicator
+Mouse interaction
+ABOUT
+Animated company timeline
+Motion-based storytelling
+Precision manufacturing presentation
+Floating stats cards
+MANUFACTURING PROCESS
+Create an interactive scroll-based manufacturing flow:
+Raw Material →
+Tool Design →
+Injection Moulding →
+Cooling →
+Finishing →
+Quality Testing →
+Packaging
+Each stage should animate dynamically.
+PRODUCTS
+Interactive 3D product showcase with:
+360 rotation
+Hover interaction
+Exploded engineering views
+Material realism
+Dynamic shadows
+Product categorization
+INFRASTRUCTURE
+Virtual factory walkthrough
+Animated machine counters
+Production metrics
+Industrial dashboard visuals
+QUALITY & CERTIFICATIONS
+Interactive certification showcase
+Animated trust indicators
+ISO visualization
+CONTACT
+Futuristic inquiry form
+WhatsApp integration
+Interactive map
+Smooth micro interactions
+ANIMATION REQUIREMENTS:
+GSAP scroll trigger animations
+Framer Motion transitions
+Parallax effects
+Smooth inertia scrolling
+Dynamic reveal animations
+WebGL transitions
+Premium hover effects
+3D REQUIREMENTS:
+Use React Three Fiber
+Optimized GLB models
+Industrial lighting
+Realistic shadows
+Reflections
+Dynamic camera movement
+Mobile responsive rendering
+PERFORMANCE:
+Lighthouse score above 90
+Lazy loading
+Adaptive rendering
+GPU optimization
+Mobile optimization
+Compressed assets
+SEO:
+SEO optimized architecture
+Structured metadata
+Fast page speed
+Schema markup
+CMS:
+Create editable CMS structure for:
+Products
+Industries
+Blogs
+Testimonials
+Certifications
+Gallery
+FINAL RESULT:
+The final website should feel like a futuristic industrial technology company website — premium, immersive, dynamic, and globally competitive.
