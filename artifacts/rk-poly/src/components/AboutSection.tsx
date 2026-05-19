@@ -1,160 +1,169 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Shield, Zap, Target, Globe } from "lucide-react";
+import { Zap, Target, Globe, Clock } from "lucide-react";
 
-function Counter({ value, label, suffix = "+" }: { value: number; label: string; suffix?: string }) {
+function AnimatedStat({ value, suffix, label, icon: Icon, delay }: {
+  value: number; suffix: string; label: string; icon: typeof Zap; delay: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (isInView) {
-      let start = 0;
-      const totalSteps = Math.min(value, 100);
-      const stepTime = Math.abs(Math.floor(2000 / totalSteps));
-      const increment = value / totalSteps;
-      const timer = setInterval(() => {
-        start += increment;
-        if (start >= value) {
-          setCount(value);
-          clearInterval(timer);
-        } else {
-          setCount(Math.ceil(start));
-        }
-      }, stepTime);
-      return () => clearInterval(timer);
-    }
+    if (!isInView) return;
+    const steps = Math.min(value, 80);
+    const stepTime = Math.floor(1800 / steps);
+    const increment = value / steps;
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= value) { setCount(value); clearInterval(timer); }
+      else setCount(Math.ceil(current));
+    }, stepTime);
+    return () => clearInterval(timer);
   }, [isInView, value]);
 
   return (
-    <div ref={ref} className="flex flex-col items-center justify-center p-6 glass-panel rounded-sm relative overflow-hidden group">
-      <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-      <span className="text-4xl md:text-5xl font-bold font-sans text-white mb-2 tracking-tight">
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay }}
+      className="relative p-6 rounded-sm overflow-hidden group hover-card"
+      style={{ background: "linear-gradient(135deg, rgba(0,212,255,0.06) 0%, rgba(0,0,0,0.2) 100%)", border: "1px solid rgba(0,212,255,0.12)" }}
+    >
+      {/* Glow on hover */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{ background: "radial-gradient(circle at 50% 0%, rgba(0,212,255,0.08), transparent 70%)" }} />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+
+      <Icon className="w-5 h-5 text-primary/60 mb-4" />
+      <div className="num-display text-5xl font-bold text-white mb-1">
         {count}<span className="text-primary">{suffix}</span>
-      </span>
-      <span className="text-sm text-gray-400 font-sans tracking-widest uppercase text-center">{label}</span>
-    </div>
+      </div>
+      <div className="text-xs uppercase tracking-widest text-white/40" style={{ fontFamily: "'Rajdhani', monospace" }}>{label}</div>
+    </motion.div>
   );
 }
 
-const stats = [
-  { value: 20, label: "Years of Excellence", suffix: "+", icon: Shield },
-  { value: 8, label: "Industries Served", suffix: "+", icon: Globe },
-  { value: 100, label: "Product Variants", suffix: "+", icon: Target },
-  { value: 24, label: "Hour Production", suffix: "/7", icon: Zap },
-];
-
 const industries = [
-  "Engineering & Industrial",
-  "Electronics",
-  "Telecommunications",
-  "Automotive",
-  "Consumer Products",
-  "Healthcare",
-  "Packaging",
-  "Protective Caps & Closures",
+  "Engineering & Industrial", "Electronics", "Telecommunications",
+  "Automotive", "Consumer Products", "Healthcare",
+  "Packaging", "Protective Caps & Closures",
 ];
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 bg-background relative z-10 border-t border-border">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-sm font-sans font-semibold tracking-[0.2em] text-primary uppercase mb-4 flex items-center gap-4">
-              <span className="w-12 h-[1px] bg-primary"></span>
-              Who We Are
-            </h2>
-            <h3 className="text-4xl md:text-5xl font-bold font-sans text-white mb-6 leading-tight">
-              Anything & Everything<br/>
-              <span className="text-gray-400">in Plastics.</span>
-            </h3>
-            <p className="text-lg text-gray-300 font-sans leading-relaxed mb-6">
-              RK Poly Products is a plastic injection moulding company incepted two decades back at Coimbatore to produce high quality plastic injection mouldings for both complete product and component parts.
-            </p>
-            <p className="text-lg text-gray-400 font-sans leading-relaxed mb-8">
-              As pioneers in plastic injection moulding, we offer customers the best solution for their injection moulding needs — from tool development and product design through to final production at scale.
-            </p>
+    <section id="about" className="py-28 relative z-10 overflow-hidden" style={{ background: "linear-gradient(180deg, #03060d 0%, #060b14 100%)" }}>
+      {/* Dot pattern */}
+      <div className="absolute inset-0 dot-pattern opacity-40 pointer-events-none" />
 
-            <div className="flex flex-wrap gap-2 mb-8">
+      <div className="container mx-auto px-6 relative z-10">
+
+        {/* Header */}
+        <div className="max-w-2xl mb-20">
+          <div className="section-label mb-5">Who We Are</div>
+          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            Anything &amp; Everything<br />
+            <span className="text-gradient">in Plastics.</span>
+          </h2>
+          <p className="body-text-light text-lg leading-relaxed">
+            RK Poly Products is a plastic injection moulding company incepted two decades back at Coimbatore — producing high-quality injection mouldings for both complete products and component parts across India's key industries.
+          </p>
+        </div>
+
+        {/* Two columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-20">
+
+          {/* Left: capabilities */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="space-y-5">
+              {[
+                {
+                  title: "Injection Moulding",
+                  desc: "As pioneers in plastic injection moulding we offer customers the best solution for their injection moulding needs — from single prototypes to large production volumes.",
+                  icon: Zap,
+                },
+                {
+                  title: "Tool Development",
+                  desc: "With immense industry experience and deep understanding of complex molds — including hot runners and split molds — we engineer tooling that lasts.",
+                  icon: Target,
+                },
+                {
+                  title: "Product Development",
+                  desc: "Our design and development team works hand in glove with customers on actual part design, from concept through to production-ready components.",
+                  icon: Globe,
+                },
+              ].map((cap, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.12 }}
+                  className="flex items-start gap-5 p-6 rounded-sm hover-card"
+                  style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}
+                >
+                  <div className="w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5"
+                    style={{ background: "rgba(0,212,255,0.12)", border: "1px solid rgba(0,212,255,0.2)" }}>
+                    <cap.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold mb-2">{cap.title}</h4>
+                    <p className="body-text text-sm">{cap.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right: industries + location */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+          >
+            <h3 className="text-white font-bold mb-5 flex items-center gap-3 text-sm uppercase tracking-widest" style={{ fontFamily: "'Rajdhani', monospace", color: "rgba(255,255,255,0.5)" }}>
+              Industries We Serve
+            </h3>
+            <div className="flex flex-wrap gap-2 mb-10">
               {industries.map((ind) => (
-                <span key={ind} className="px-3 py-1.5 text-xs font-sans font-semibold tracking-wide border border-border bg-card/40 text-gray-400 rounded-sm hover:border-primary/50 hover:text-primary transition-colors">
-                  {ind}
-                </span>
+                <span key={ind} className="tag">{ind}</span>
               ))}
             </div>
 
-            <div className="flex items-center gap-4 p-4 border border-border bg-card/30 rounded-sm w-max backdrop-blur-sm">
-              <div className="w-12 h-12 bg-primary/10 flex items-center justify-center rounded-sm">
-                <Shield className="text-primary w-6 h-6" />
+            <div className="p-6 rounded-sm" style={{ background: "rgba(0,212,255,0.05)", border: "1px solid rgba(0,212,255,0.15)" }}>
+              <div className="flex items-center gap-3 mb-3">
+                <Clock className="w-4 h-4 text-primary" />
+                <span className="text-white font-bold text-sm">Established — Coimbatore, India</span>
               </div>
-              <div>
-                <h4 className="text-white font-bold font-sans tracking-wide">Based in Coimbatore</h4>
-                <p className="text-sm text-gray-500 font-sans">Tamilnadu, India</p>
+              <p className="body-text text-sm">
+                240/A1, Dr. Abdul Kalam Nagar, Thadagam Road,<br />
+                Coimbatore — 641108, Tamilnadu, India
+              </p>
+              <div className="flex gap-6 mt-4 pt-4 border-t border-white/5">
+                <a href="tel:+914222977888" className="text-primary hover:text-white text-sm transition-colors" style={{ fontFamily: "'Inter', sans-serif" }}>+91 422 2977888</a>
+                <a href="mailto:admin@rkpolyproducts.com" className="text-primary hover:text-white text-sm transition-colors" style={{ fontFamily: "'Inter', sans-serif" }}>admin@rkpolyproducts.com</a>
               </div>
             </div>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="grid grid-cols-2 gap-4 md:gap-6"
-          >
-            {stats.map((stat, idx) => (
-              <Counter key={idx} value={stat.value} label={stat.label} suffix={stat.suffix} />
-            ))}
-          </motion.div>
         </div>
 
-        {/* Capabilities row */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
-          {[
-            {
-              title: "Injection Moulding",
-              desc: "As pioneers in plastic injection moulding we offer customers the best solution for their injection moulding needs — from single prototypes to high-volume production runs.",
-              icon: Zap,
-            },
-            {
-              title: "Tool Development",
-              desc: "With immense industry experience and a deep understanding of complex molds including hot runners and split molds, we engineer tooling that lasts.",
-              icon: Target,
-            },
-            {
-              title: "Product Development",
-              desc: "Our design development team and injection moulding capabilities support customers with actual part design, from concept through to production-ready component.",
-              icon: Globe,
-            },
-          ].map((cap, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="glass-panel p-8 rounded-sm border border-border hover:border-primary/40 transition-colors group"
-            >
-              <div className="w-12 h-12 bg-primary/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                <cap.icon className="w-6 h-6 text-primary" />
-              </div>
-              <h4 className="text-white font-bold font-sans text-lg mb-3">{cap.title}</h4>
-              <p className="text-gray-400 font-sans text-sm leading-relaxed">{cap.desc}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+        {/* Stats row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <AnimatedStat value={20} suffix="+" label="Years of Excellence" icon={Clock} delay={0} />
+          <AnimatedStat value={8} suffix="+" label="Industries Served" icon={Globe} delay={0.1} />
+          <AnimatedStat value={100} suffix="+" label="Product Variants" icon={Target} delay={0.2} />
+          <AnimatedStat value={24} suffix="/7" label="Production Active" icon={Zap} delay={0.3} />
+        </div>
+
       </div>
     </section>
   );

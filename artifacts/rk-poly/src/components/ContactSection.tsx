@@ -1,16 +1,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
-import { Button } from "./ui/button";
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    company: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", company: "", email: "", phone: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -19,154 +12,179 @@ export default function ContactSection() {
     setTimeout(() => setSubmitted(false), 4000);
   };
 
-  return (
-    <section id="contact" className="py-24 bg-background relative z-10 border-t border-border overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20" />
+  const inputClass = "w-full px-4 py-3 rounded-sm text-sm text-white placeholder-white/20 outline-none transition-all duration-200 focus:ring-1";
+  const inputStyle = {
+    fontFamily: "'Inter', sans-serif",
+    background: "rgba(255,255,255,0.04)",
+    border: "1px solid rgba(255,255,255,0.09)",
+  };
+  const inputFocusStyle = { borderColor: "rgba(0,212,255,0.5)", boxShadow: "0 0 0 1px rgba(0,212,255,0.2)" };
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-sm font-sans font-semibold tracking-[0.2em] text-primary uppercase mb-4">Get in Touch</h2>
-          <h3 className="text-4xl md:text-5xl font-bold font-sans text-white mb-6">Connect With Us</h3>
-          <p className="text-gray-400 font-sans">We want to know what you need. Ready to discuss your requirements? Reach our team directly.</p>
+  return (
+    <section id="contact" className="py-28 relative z-10 overflow-hidden" style={{ background: "linear-gradient(180deg, #060b14 0%, #03060d 100%)" }}>
+
+      {/* Grid bg */}
+      <div className="absolute inset-0 grid-pattern opacity-25 pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(0,212,255,0.25), transparent)" }} />
+
+      <div className="container mx-auto px-6 relative z-10">
+
+        {/* Header */}
+        <div className="text-center max-w-xl mx-auto mb-16">
+          <div className="section-label justify-center mb-5">
+            <span className="w-6 h-px bg-primary flex-shrink-0" />
+            Get in Touch
+            <span className="w-6 h-px bg-primary flex-shrink-0" />
+          </div>
+          <h2 className="text-5xl md:text-6xl font-bold text-white mb-5">Connect With Us</h2>
+          <p className="body-text">Ready to discuss your requirements? Reach our team directly — we'd love to hear what you need.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-5xl mx-auto">
 
+          {/* Contact info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-2 space-y-8"
+            className="lg:col-span-2 flex flex-col gap-4"
           >
-            <div className="glass-panel p-8 rounded-sm">
-              <h4 className="text-xl font-bold font-sans text-white mb-6 border-b border-border pb-4">Head Office</h4>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-sm flex items-center justify-center flex-shrink-0">
-                    <MapPin className="text-primary w-5 h-5" />
+            {/* Info card */}
+            <div className="p-6 rounded-sm flex-1" style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.07)" }}>
+              <h4 className="text-white font-bold mb-6 pb-4 text-sm uppercase tracking-wider" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", fontFamily: "'Rajdhani', monospace" }}>
+                Head Office
+              </h4>
+              <div className="space-y-5">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5" style={{ background: "rgba(0,212,255,0.1)", border: "1px solid rgba(0,212,255,0.15)" }}>
+                    <MapPin className="text-primary w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-gray-300 font-sans text-sm font-bold block mb-1">Address</span>
-                    <span className="text-gray-400 font-sans text-sm block leading-relaxed">
+                    <div className="text-xs font-semibold text-white/70 mb-1" style={{ fontFamily: "'Rajdhani', monospace", letterSpacing: "0.1em" }}>ADDRESS</div>
+                    <p className="text-xs leading-relaxed" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.45)" }}>
                       240/A1, Dr. Abdul Kalam Nagar,<br />
                       Thadagam Road,<br />
                       Coimbatore — 641108<br />
                       Tamilnadu, India
-                    </span>
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-sm flex items-center justify-center flex-shrink-0">
-                    <Phone className="text-primary w-5 h-5" />
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0" style={{ background: "rgba(0,212,255,0.1)", border: "1px solid rgba(0,212,255,0.15)" }}>
+                    <Phone className="text-primary w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-gray-300 font-sans text-sm font-bold block mb-1">Phone</span>
-                    <a href="tel:+914222977888" className="text-gray-400 hover:text-primary transition-colors font-sans text-sm block">+91 422 2977888</a>
-                    <a href="tel:+919366613603" className="text-gray-400 hover:text-primary transition-colors font-sans text-sm block">+91 93666 13603</a>
+                    <div className="text-xs font-semibold text-white/70 mb-1" style={{ fontFamily: "'Rajdhani', monospace", letterSpacing: "0.1em" }}>PHONE</div>
+                    <a href="tel:+914222977888" className="block text-xs transition-colors hover:text-primary" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.5)" }}>
+                      +91 422 2977888
+                    </a>
+                    <a href="tel:+919366613603" className="block text-xs transition-colors hover:text-primary" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.5)" }}>
+                      +91 93666 13603
+                    </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-sm flex items-center justify-center flex-shrink-0">
-                    <Mail className="text-primary w-5 h-5" />
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0" style={{ background: "rgba(0,212,255,0.1)", border: "1px solid rgba(0,212,255,0.15)" }}>
+                    <Mail className="text-primary w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-gray-300 font-sans text-sm font-bold block mb-1">Email</span>
-                    <a href="mailto:admin@rkpolyproducts.com" className="text-primary hover:text-white transition-colors font-sans text-sm block">
+                    <div className="text-xs font-semibold text-white/70 mb-1" style={{ fontFamily: "'Rajdhani', monospace", letterSpacing: "0.1em" }}>EMAIL</div>
+                    <a href="mailto:admin@rkpolyproducts.com" className="text-xs transition-colors hover:text-white" style={{ fontFamily: "'Inter', sans-serif", color: "hsl(196,100%,50%)" }}>
                       admin@rkpolyproducts.com
                     </a>
                   </div>
                 </div>
               </div>
-
-              <div className="mt-8 pt-6 border-t border-border">
-                <a
-                  href="https://wa.me/919366613603"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-testid="link-whatsapp"
-                  className="flex items-center justify-center gap-2 w-full py-3 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/30 rounded-sm font-sans font-bold transition-all duration-300"
-                >
-                  <MessageCircle className="w-5 h-5" /> WhatsApp Us
-                </a>
-              </div>
             </div>
+
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/919366613603"
+              target="_blank"
+              rel="noreferrer"
+              data-testid="link-whatsapp"
+              className="flex items-center justify-center gap-3 py-4 rounded-sm font-bold text-sm transition-all duration-300 hover:scale-[1.02]"
+              style={{
+                fontFamily: "'Space Grotesk', sans-serif",
+                background: "rgba(37,211,102,0.07)",
+                border: "1px solid rgba(37,211,102,0.2)",
+                color: "#25D366",
+              }}
+            >
+              <MessageCircle className="w-5 h-5" />
+              WhatsApp Us
+            </a>
           </motion.div>
 
+          {/* Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="lg:col-span-3"
           >
-            <form onSubmit={handleSubmit} className="glass-panel p-8 rounded-sm">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div className="space-y-2">
-                  <label className="text-xs font-mono text-gray-400 uppercase">Full Name *</label>
-                  <input
-                    required
-                    type="text"
-                    data-testid="input-name"
-                    className="w-full bg-black/50 border border-border rounded-sm px-4 py-3 text-white focus:outline-none focus:border-primary font-sans transition-colors"
-                    onChange={e => setFormData({ ...formData, name: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-mono text-gray-400 uppercase">Company</label>
-                  <input
-                    type="text"
-                    data-testid="input-company"
-                    className="w-full bg-black/50 border border-border rounded-sm px-4 py-3 text-white focus:outline-none focus:border-primary font-sans transition-colors"
-                    onChange={e => setFormData({ ...formData, company: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-mono text-gray-400 uppercase">Email Address *</label>
-                  <input
-                    required
-                    type="email"
-                    data-testid="input-email"
-                    className="w-full bg-black/50 border border-border rounded-sm px-4 py-3 text-white focus:outline-none focus:border-primary font-sans transition-colors"
-                    onChange={e => setFormData({ ...formData, email: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-mono text-gray-400 uppercase">Phone Number</label>
-                  <input
-                    type="tel"
-                    data-testid="input-phone"
-                    className="w-full bg-black/50 border border-border rounded-sm px-4 py-3 text-white focus:outline-none focus:border-primary font-sans transition-colors"
-                    onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                  />
-                </div>
+            <form
+              onSubmit={handleSubmit}
+              className="p-8 rounded-sm"
+              style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)" }}
+            >
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                {[
+                  { label: "Full Name", key: "name", type: "text", required: true, id: "input-name" },
+                  { label: "Company", key: "company", type: "text", required: false, id: "input-company" },
+                  { label: "Email Address", key: "email", type: "email", required: true, id: "input-email" },
+                  { label: "Phone Number", key: "phone", type: "tel", required: false, id: "input-phone" },
+                ].map(({ label, key, type, required, id }) => (
+                  <div key={key} className="space-y-1.5">
+                    <label className="text-xs uppercase tracking-widest" style={{ fontFamily: "'Rajdhani', monospace", color: "rgba(255,255,255,0.4)" }}>
+                      {label}{required && " *"}
+                    </label>
+                    <input
+                      required={required}
+                      type={type}
+                      data-testid={id}
+                      className={inputClass}
+                      style={inputStyle}
+                      onFocus={e => Object.assign(e.target.style, inputFocusStyle)}
+                      onBlur={e => Object.assign(e.target.style, inputStyle)}
+                      onChange={e => setFormData({ ...formData, [key]: e.target.value })}
+                    />
+                  </div>
+                ))}
               </div>
 
-              <div className="space-y-2 mb-8">
-                <label className="text-xs font-mono text-gray-400 uppercase">Your Requirements / Message *</label>
+              <div className="space-y-1.5 mb-6">
+                <label className="text-xs uppercase tracking-widest" style={{ fontFamily: "'Rajdhani', monospace", color: "rgba(255,255,255,0.4)" }}>
+                  Your Requirements / Message *
+                </label>
                 <textarea
                   required
                   rows={4}
                   data-testid="input-message"
-                  className="w-full bg-black/50 border border-border rounded-sm px-4 py-3 text-white focus:outline-none focus:border-primary font-sans transition-colors resize-none"
+                  className={inputClass + " resize-none"}
+                  style={inputStyle}
+                  onFocus={e => Object.assign(e.target.style, { ...inputStyle, ...inputFocusStyle })}
+                  onBlur={e => Object.assign(e.target.style, inputStyle)}
                   onChange={e => setFormData({ ...formData, message: e.target.value })}
-                ></textarea>
+                />
               </div>
 
               {submitted ? (
-                <div className="w-full py-4 bg-primary/10 border border-primary/40 text-primary rounded-sm font-sans font-bold text-center tracking-wide">
-                  Inquiry submitted — we will contact you shortly.
+                <div className="w-full py-4 text-center rounded-sm text-sm font-semibold" style={{ background: "rgba(0,212,255,0.08)", border: "1px solid rgba(0,212,255,0.25)", color: "hsl(196,100%,50%)", fontFamily: "'Space Grotesk', sans-serif" }}>
+                  Inquiry received — we'll contact you shortly.
                 </div>
               ) : (
-                <Button
+                <button
                   type="submit"
-                  size="lg"
                   data-testid="button-submit"
-                  className="w-full bg-primary hover:bg-primary/90 text-white rounded-sm font-sans font-bold text-lg tracking-wide group"
+                  className="w-full py-3.5 font-bold text-sm rounded-sm flex items-center justify-center gap-2 group glow-primary hover:scale-[1.01] active:scale-[0.99] transition-all duration-200"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif", background: "hsl(196,100%,50%)", color: "#03060d" }}
                 >
-                  Send Enquiry <Send className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                  Send Enquiry
+                  <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
               )}
             </form>
           </motion.div>

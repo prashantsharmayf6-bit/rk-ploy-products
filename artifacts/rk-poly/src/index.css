@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -51,84 +51,73 @@
 }
 
 :root {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
-  --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
+  --background: 224 71% 4%;
+  --foreground: 213 31% 95%;
+  --border: 220 30% 14%;
 
-  --background: 222 47% 5%;
-  --foreground: 210 40% 98%;
-  --border: 222 47% 12%;
-  
-  --card: 222 47% 8%;
-  --card-foreground: 210 40% 98%;
-  --card-border: 222 47% 14%;
+  --card: 222 50% 7%;
+  --card-foreground: 213 31% 95%;
+  --card-border: 220 30% 16%;
 
-  --popover: 222 47% 8%;
-  --popover-foreground: 210 40% 98%;
-  --popover-border: 222 47% 14%;
+  --popover: 222 50% 7%;
+  --popover-foreground: 213 31% 95%;
+  --popover-border: 220 30% 16%;
 
-  --primary: 199 89% 48%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 196 100% 50%;
+  --primary-foreground: 224 71% 4%;
 
-  --secondary: 222 47% 15%;
-  --secondary-foreground: 210 40% 98%;
+  --secondary: 220 30% 13%;
+  --secondary-foreground: 213 31% 95%;
 
-  --muted: 222 47% 12%;
-  --muted-foreground: 215 20.2% 65.1%;
+  --muted: 220 30% 10%;
+  --muted-foreground: 218 15% 55%;
 
-  --accent: 199 89% 48%;
-  --accent-foreground: 0 0% 100%;
+  --accent: 38 95% 55%;
+  --accent-foreground: 224 71% 4%;
 
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 213 31% 95%;
 
-  --input: 222 47% 16%;
-  --ring: 199 89% 48%;
-  
-  --app-font-sans: 'Rajdhani', sans-serif;
+  --input: 220 30% 14%;
+  --ring: 196 100% 50%;
+
+  --app-font-sans: 'Space Grotesk', sans-serif;
+  --app-font-body: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: Menlo, monospace;
-  --radius: .5rem;
-  
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --app-font-mono: 'Rajdhani', monospace;
+  --radius: 0.375rem;
 }
 
 .dark {
-  --background: 222 47% 5%;
-  --foreground: 210 40% 98%;
-  --border: 222 47% 12%;
-  
-  --card: 222 47% 8%;
-  --card-foreground: 210 40% 98%;
-  --card-border: 222 47% 14%;
+  --background: 224 71% 4%;
+  --foreground: 213 31% 95%;
+  --border: 220 30% 14%;
 
-  --popover: 222 47% 8%;
-  --popover-foreground: 210 40% 98%;
-  --popover-border: 222 47% 14%;
+  --card: 222 50% 7%;
+  --card-foreground: 213 31% 95%;
+  --card-border: 220 30% 16%;
 
-  --primary: 199 89% 48%;
-  --primary-foreground: 0 0% 100%;
+  --popover: 222 50% 7%;
+  --popover-foreground: 213 31% 95%;
+  --popover-border: 220 30% 16%;
 
-  --secondary: 222 47% 15%;
-  --secondary-foreground: 210 40% 98%;
+  --primary: 196 100% 50%;
+  --primary-foreground: 224 71% 4%;
 
-  --muted: 222 47% 12%;
-  --muted-foreground: 215 20.2% 65.1%;
+  --secondary: 220 30% 13%;
+  --secondary-foreground: 213 31% 95%;
 
-  --accent: 199 89% 48%;
-  --accent-foreground: 0 0% 100%;
+  --muted: 220 30% 10%;
+  --muted-foreground: 218 15% 55%;
 
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
+  --accent: 38 95% 55%;
+  --accent-foreground: 224 71% 4%;
 
-  --input: 222 47% 16%;
-  --ring: 199 89% 48%;
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 213 31% 95%;
+
+  --input: 220 30% 14%;
+  --ring: 196 100% 50%;
 }
 
 @layer base {
@@ -136,7 +125,16 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  p, li, input, textarea, label {
+    font-family: 'Inter', sans-serif;
   }
 }
 
@@ -144,10 +142,146 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ── Glass Panel ──────────────────────────────────── */
 .glass-panel {
-  @apply bg-card/60 backdrop-blur-md border border-card-border shadow-lg;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 4px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
+/* ── Text Gradients ───────────────────────────────── */
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-300;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 60%, #0077aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-hero {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b8d9 40%, #0288d1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow Effects ─────────────────────────────────── */
+.glow-primary {
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.35), 0 0 48px rgba(0, 212, 255, 0.15);
+}
+
+.glow-text {
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.5), 0 0 60px rgba(0, 212, 255, 0.2);
+}
+
+/* ── Section Label ────────────────────────────────── */
+.section-label {
+  font-family: 'Rajdhani', monospace;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: hsl(196, 100%, 50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: hsl(196, 100%, 50%);
+  flex-shrink: 0;
+}
+
+/* ── Body text helper ─────────────────────────────── */
+.body-text {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.75;
+  color: hsl(218, 15%, 65%);
+}
+
+.body-text-light {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.75;
+  color: hsl(213, 20%, 80%);
+}
+
+/* ── Gradient Borders ─────────────────────────────── */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 212, 255, 0.05));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Background Patterns ──────────────────────────── */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(rgba(0, 212, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Tag / Chip ───────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(0, 212, 255, 0.06);
+  color: rgba(0, 212, 255, 0.85);
+  border-radius: 9999px;
+}
+
+/* ── Hover Card ───────────────────────────────────── */
+.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.hover-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 212, 255, 0.15), 0 4px 16px rgba(0, 0, 0, 0.5);
+  border-color: rgba(0, 212, 255, 0.35);
+}
+
+/* ── Number Mono ──────────────────────────────────── */
+.num-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }

@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import { Activity, Cpu, Power, Server, Wrench, Layers } from "lucide-react";
 
 const metrics = [
-  { id: "01", label: "Facility Area", value: "Extensive", unit: "SQ FT", icon: Server, desc: "Spacious production floor designed for high-volume output" },
-  { id: "02", label: "Moulding Machines", value: "Multiple", unit: "UNITS", icon: Cpu, desc: "Range of tonnage machines for varied component sizes" },
-  { id: "03", label: "Clamping Force", value: "Variable", unit: "TONS", icon: Power, desc: "Machines across multiple clamping force ratings" },
-  { id: "04", label: "Production", value: "24/7", unit: "ACTIVE", icon: Activity, desc: "Continuous production to meet tight delivery schedules" },
+  { id: "01", label: "Production", value: "24/7", unit: "Active", icon: Activity, desc: "Continuous operations to meet tight delivery schedules across every order." },
+  { id: "02", label: "Moulding Machines", value: "Multiple", unit: "Units", icon: Cpu, desc: "Fleet of machines spanning multiple tonnage ranges for varied component sizes." },
+  { id: "03", label: "Clamping Force", value: "Variable", unit: "Tons", icon: Power, desc: "Capable of handling small precision parts to large structural components." },
+  { id: "04", label: "Facility", value: "Extensive", unit: "Sq Ft", icon: Server, desc: "Spacious, well-organised production floor designed for high-volume bulk output." },
 ];
 
 const strengths = [
@@ -19,112 +19,93 @@ const strengths = [
 
 export default function InfrastructureSection() {
   return (
-    <section id="infrastructure" className="py-24 bg-[#05080c] relative z-10 border-t border-border overflow-hidden">
+    <section id="infrastructure" className="py-28 relative z-10 overflow-hidden" style={{ background: "linear-gradient(180deg, #03060d 0%, #04080f 100%)" }}>
 
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[length:100%_4px] z-0" />
-      </div>
+      {/* Background scanline */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.15]"
+        style={{ backgroundImage: "linear-gradient(transparent 50%, rgba(0,0,0,0.6) 50%)", backgroundSize: "100% 3px" }} />
+      <div className="absolute inset-0 grid-pattern opacity-20 pointer-events-none" />
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-6 relative z-10">
 
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-block p-4 mb-6 border border-border bg-card/50 rounded-full"
-          >
-            <Cpu className="w-8 h-8 text-primary" />
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-sm font-sans font-semibold tracking-[0.2em] text-primary uppercase mb-4"
-          >
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="section-label justify-center mb-5" style={{ justifyContent: "center" }}>
+            <span className="w-8 h-px bg-primary flex-shrink-0" />
             Infrastructure
-          </motion.h2>
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold font-sans text-white mb-6"
-          >
-            Extensive Industry <span className="text-gradient">Knowledge</span>
-          </motion.h3>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-gray-400 font-sans text-lg"
-          >
-            Our infrastructure facilities help us manufacture product ranges in bulk within short, stipulated timeframes as per the specifications given by our customers.
-          </motion.p>
+            <span className="w-8 h-px bg-primary flex-shrink-0" />
+          </div>
+          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
+            Extensive Industry<br /><span className="text-gradient">Knowledge</span>
+          </h2>
+          <p className="body-text">
+            Our infrastructure facilities help us manufacture product ranges in bulk within short, stipulated timeframes — as per the exact specifications given by our customers.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {metrics.map((metric, idx) => (
+        {/* Metrics grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+          {metrics.map((m, idx) => (
             <motion.div
-              key={metric.id}
-              initial={{ opacity: 0, y: 30 }}
+              key={m.id}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="bg-[#0a0f16] border border-border p-6 rounded-sm relative group overflow-hidden"
+              className="relative p-6 rounded-sm overflow-hidden group hover-card"
+              style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.07)" }}
             >
-              <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
-                <metric.icon className="w-24 h-24 text-primary" />
+              {/* Big icon bg */}
+              <div className="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <m.icon className="w-28 h-28 text-primary" />
               </div>
+              <div className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{ background: "linear-gradient(90deg, transparent, #00d4ff50, transparent)" }} />
+
               <div className="relative z-10">
-                <div className="text-primary font-mono text-sm mb-4 flex justify-between items-center border-b border-border/50 pb-2">
-                  <span>SYS.{metric.id}</span>
-                  <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <div className="flex justify-between items-center mb-6 pb-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                  <span className="text-xs" style={{ fontFamily: "'Rajdhani', monospace", color: "rgba(0,212,255,0.6)", letterSpacing: "0.15em" }}>SYS.{m.id}</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                 </div>
-                <h4 className="text-gray-400 font-sans text-xs tracking-widest uppercase mb-2">{metric.label}</h4>
-                <div className="flex items-baseline gap-2 mb-3">
-                  <span className="text-3xl font-bold font-sans text-white tracking-tight">{metric.value}</span>
-                  <span className="text-primary/70 font-mono text-xs">{metric.unit}</span>
+                <div className="text-xs uppercase tracking-widest mb-2" style={{ fontFamily: "'Rajdhani', monospace", color: "rgba(255,255,255,0.35)" }}>{m.label}</div>
+                <div className="flex items-baseline gap-1.5 mb-4">
+                  <span className="num-display text-3xl font-bold text-white">{m.value}</span>
+                  <span className="text-xs" style={{ fontFamily: "'Rajdhani', monospace", color: "rgba(0,212,255,0.6)" }}>{m.unit}</span>
                 </div>
-                <p className="text-gray-500 font-sans text-xs leading-relaxed">{metric.desc}</p>
+                <p className="text-xs leading-relaxed" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.35)" }}>{m.desc}</p>
               </div>
-              <div className="absolute bottom-0 left-0 h-1 bg-primary w-0 group-hover:w-full transition-all duration-700 ease-out" />
+
+              <div className="absolute bottom-0 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-700 ease-out"
+                style={{ background: "linear-gradient(90deg, #00d4ff, #0077aa)" }} />
             </motion.div>
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-10"
-        >
-          <h3 className="text-sm font-sans font-semibold tracking-[0.2em] text-primary uppercase mb-4 flex items-center gap-4">
-            <span className="w-12 h-[1px] bg-primary"></span>
-            Our Unique Strengths
-          </h3>
-          <h4 className="text-3xl md:text-4xl font-bold font-sans text-white mb-2">
-            Technology & Innovation
-          </h4>
-          <p className="text-gray-400 font-sans">Hand in glove — it makes wonders.</p>
-        </motion.div>
+        {/* Strengths */}
+        <div className="mb-10">
+          <div className="section-label mb-5">Our Unique Strengths</div>
+          <h3 className="text-3xl md:text-4xl font-bold text-white mb-1">Technology &amp; Innovation</h3>
+          <p className="body-text text-sm">Hand in glove — it makes wonders.</p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {strengths.map((s, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="flex items-start gap-4 p-6 border border-border bg-card/20 rounded-sm hover:border-primary/40 transition-colors group"
+              className="flex items-start gap-4 p-5 rounded-sm hover-card"
+              style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}
             >
-              <div className="w-10 h-10 bg-primary/10 rounded-sm flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors mt-1">
-                <s.icon className="w-5 h-5 text-primary" />
+              <div className="w-9 h-9 rounded-sm flex items-center justify-center flex-shrink-0"
+                style={{ background: "rgba(0,212,255,0.1)", border: "1px solid rgba(0,212,255,0.18)" }}>
+                <s.icon className="w-4 h-4 text-primary" />
               </div>
               <div>
-                <h5 className="text-white font-bold font-sans mb-1">{s.title}</h5>
-                <p className="text-gray-400 font-sans text-sm leading-relaxed">{s.desc}</p>
+                <h5 className="text-white font-semibold mb-1.5 text-sm">{s.title}</h5>
+                <p className="text-xs leading-relaxed" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.4)" }}>{s.desc}</p>
               </div>
             </motion.div>
           ))}
